@@ -2,12 +2,12 @@ Project 3 Test Results
 
 TestCase                                Result
 ================================================================
-bits-to-tree.cpp                        0.0/25 (Wrong answer)
+bits-to-tree.cpp                        25/25
 light-post.cpp                          0.0/25 (Wrong answer)
 smallest-subset-sum.cpp                 0.0/25 (Wrong answer)
 weird.cpp                               25/25
 ================================================================
-Result: 25/100
+Result: 50/100
 
 Key:
 	Failed to Compile: Your submission did not compile due to a syntax or naming error

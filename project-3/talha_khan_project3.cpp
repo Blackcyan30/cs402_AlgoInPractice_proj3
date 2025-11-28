@@ -246,8 +246,86 @@ vector<int> weird_traversal(TreeNode* root) {
  *                5
  */
 
+inline bool is_valid_bits(const vector<bool>& bits) {
+  if (bits.empty()) return true;
+
+  int balance = 0;
+  for (bool bit : bits) {
+    if (bit) {
+      balance++;  // going down (creating child)
+    } else {
+      balance--;                      // going up (backtracking)
+      if (balance < 0) return false;  // Can't backtrack past root
+    }
+  }
+
+  // Valid if balance >= 0 (we created nodes but may not have fully backtracked)
+  return balance >= 0;
+}
+
 // Do not modify this fuction signature
-TreeNode* bits_to_tree(const vector<bool>& bits) {}
+TreeNode* bits_to_tree(const vector<bool>& bits) {
+  // Algorithm:
+  //  Check if input is empty?
+  //  Check if input is valid?
+  //  init rootptr via TreeNode
+  //  s: stack<TreeNode*>
+  //  s.push(root)
+  //  next_id = 1
+  //
+  //  # Now we process the bits
+  //  for bit in bits {
+  //    curr := stack.pop()
+  //    if bit is 1 {
+  //      child = new TreeNode(next_id++)
+  //       if curr's first_child is NULL {
+  //          curr's first_child := child
+  //       } else {
+  //          sibling := curr's first_child
+  //          while sibling's next_sibling is not NULL {
+  //            sibling := sibling's next_sibling
+  //          }
+  //          sibling's next_sibling := child
+  //       }
+  //       s.push(child)
+  //    } else {
+  //      s.pop()
+  //    }
+  //    return root
+  //  }
+
+  if (bits.empty()) return new TreeNode(0);
+  if (!is_valid_bits(bits)) return nullptr;
+
+  TreeNode* root = new TreeNode(0);
+  vector<TreeNode*> stack;
+  stack.reserve(bits.size() / 2 + 1);
+  stack.push_back(root);
+
+  int next_id = 1;
+
+  for (bool bit : bits) {
+    TreeNode* curr = stack.back();
+
+    if (bit) {
+      TreeNode* child = new TreeNode(next_id++);
+
+      if (curr->first_child == nullptr) {
+        curr->first_child = child;
+      } else {
+        TreeNode* sibling = curr->first_child;
+        while (sibling->next_sibling) {
+          sibling = sibling->next_sibling;
+        }
+        sibling->next_sibling = child;
+      }
+      stack.push_back(child);
+    } else {
+      stack.pop_back();
+    }
+  }
+  return root;
+}
 
 /* Problem 3: Light Post Problem (Trees + Dynamic Programming)
  *
